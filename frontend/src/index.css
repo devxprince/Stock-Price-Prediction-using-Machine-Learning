@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+/* ===== Custom Design System — Trade Brains Inspired ===== */
+@theme {
+  --color-dark-primary: #292e3f;
+  --color-dark-secondary: #3b3f4f;
+  --color-darkmode-black: #212639;
+  --color-navy-950: #1a1924;
+  --color-navy-900: #212639;
+  --color-navy-800: #292e3f;
+  --color-navy-700: #3b3f4f;
+  --color-navy-600: #545e78;
+  --color-navy-500: #6b7a99;
+  --color-navy-400: #94a3b8;
+  --color-navy-300: #c9d7de;
+  --color-navy-200: #e2e8f0;
+
+  --color-blue-primary: #1774ff;
+  --color-blue-light: #6db8fd;
+  --color-blue-sky: #007bff;
+  --color-stock-green: #0ab644;
+  --color-theme-green: #07d92a;
+  --color-dark-green: #00ff57;
+  --color-theme-red: #f82e2e;
+  --color-red-500: #dc3545;
+  --color-amber-500: #f37635;
+  --color-amber-400: #fd9e4a;
+
+  --font-family-sans: 'Poppins', sans-serif;
+}
+
+/* ===== Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background: var(--color-navy-950);
+  color: var(--color-navy-300);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-700);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-navy-600);
+}
+
+/* ===== Glass Card ===== */
+.glass-card {
+  background: rgba(41, 46, 63, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(59, 63, 79, 0.4);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card:hover {
+  border-color: rgba(23, 116, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(23, 116, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ===== Gradient Text ===== */
+.gradient-text {
+  background: linear-gradient(90.15deg, #6db8fd 0.17%, #1774ff 104.9%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Glow Effects ===== */
+.glow-green {
+  box-shadow: 0 0 20px rgba(10, 182, 68, 0.3), 0 0 60px rgba(10, 182, 68, 0.1);
+}
+.glow-red {
+  box-shadow: 0 0 20px rgba(248, 46, 46, 0.3), 0 0 60px rgba(248, 46, 46, 0.1);
+}
+.glow-amber {
+  box-shadow: 0 0 20px rgba(243, 118, 53, 0.3), 0 0 60px rgba(243, 118, 53, 0.1);
+}
+
+/* ===== Pulse Animation ===== */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ===== Slide In ===== */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-in {
+  animation: slide-in 0.5s ease-out forwards;
+}
+
+/* ===== Shimmer Loading ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, 
+    rgba(41, 46, 63, 0.6) 25%, 
+    rgba(59, 63, 79, 0.8) 50%, 
+    rgba(41, 46, 63, 0.6) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ===== Spin ===== */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ===== Button Styles ===== */
+.btn-primary {
+  background: linear-gradient(90.15deg, #6db8fd 0.17%, #1774ff 104.9%);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(23, 116, 255, 0.35);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-orange {
+  background: linear-gradient(90.15deg, #fd9e4a 0.17%, #ec7249 104.9%);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+.btn-orange:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(236, 114, 73, 0.35);
+}
+
+/* ===== Input Styles ===== */
+.input-glass {
+  background: rgba(33, 38, 57, 0.8);
+  border: 1px solid rgba(59, 63, 79, 0.5);
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: var(--color-navy-200);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+.input-glass:focus {
+  border-color: #1774ff;
+  box-shadow: 0 0 0 3px rgba(23, 116, 255, 0.15);
+}
+.input-glass::placeholder {
+  color: var(--color-navy-500);
+}
+
+/* ===== Badge Styles ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-family: 'Poppins', sans-serif;
+}
+.badge-green {
+  background: rgba(10, 182, 68, 0.15);
+  color: #0ab644;
+  border: 1px solid rgba(10, 182, 68, 0.3);
+}
+.badge-red {
+  background: rgba(248, 46, 46, 0.15);
+  color: #f82e2e;
+  border: 1px solid rgba(248, 46, 46, 0.3);
+}
+.badge-amber {
+  background: rgba(243, 118, 53, 0.15);
+  color: #fd9e4a;
+  border: 1px solid rgba(243, 118, 53, 0.3);
+}
+.badge-blue {
+  background: rgba(23, 116, 255, 0.15);
+  color: #6db8fd;
+  border: 1px solid rgba(23, 116, 255, 0.3);
+}
+
+/* ===== Tab Styles ===== */
+.tab-button {
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-navy-400);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+.tab-button:hover {
+  background: rgba(59, 63, 79, 0.4);
+  color: var(--color-navy-200);
+}
+.tab-button.active {
+  background: rgba(23, 116, 255, 0.12);
+  color: #6db8fd;
+  border-color: rgba(23, 116, 255, 0.3);
+}
+
+/* ===== Metric Card ===== */
+.metric-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== Chart container ===== */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
